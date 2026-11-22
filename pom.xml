@@ -373,6 +373,7 @@
 		<moment-js.version>2.31.0</moment-js.version>
 		<fullcalendar.version>7.1.5</fullcalendar.version>
 		<select2.version>4.2.0</select2.version>
+		<select2-bootstrap-5-theme.version>1.3.0</select2-bootstrap-5-theme.version>
 		<owasp-sanitizer.version>20261011.1</owasp-sanitizer.version>
 		<node.version>v24.15.0</node.version>
 		<npm.version>11.12.1</npm.version>
@@ -1053,6 +1054,11 @@
 				<groupId>org.webjars.npm</groupId>
 				<artifactId>select2</artifactId>
 				<version>${select2.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>org.webjars.npm</groupId>
+				<artifactId>select2-bootstrap-5-theme</artifactId>
+				<version>${select2-bootstrap-5-theme.version}</version>
 			</dependency>
 			<dependency>
 				<groupId>com.googlecode.owasp-java-html-sanitizer</groupId>
