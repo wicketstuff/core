@@ -372,7 +372,7 @@
 		<jquery-ui.version>1.14.2</jquery-ui.version>
 		<moment-js.version>2.31.0</moment-js.version>
 		<fullcalendar.version>7.1.0</fullcalendar.version>
-		<select2.version>4.1.0</select2.version>
+		<select2.version>4.2.0</select2.version>
 		<owasp-sanitizer.version>20261011.1</owasp-sanitizer.version>
 		<!-- plugins -->
 		<maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
