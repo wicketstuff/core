@@ -18,7 +18,10 @@ package org.wicketstuff.datastores.redis;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.UUID;
@@ -33,6 +36,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.wicketstuff.datastores.common.BaseDataStoreTest;
 
+import redis.clients.jedis.DefaultJedisClientConfig;
 import redis.clients.jedis.RedisClient;
 
 /**
@@ -43,24 +47,22 @@ public class RedisDataStoreTest extends BaseDataStoreTest {
 
 	private static final byte[] DATA = { 1, 2, 3 };
 
+	private final IRedisSettings settings = new RedisSettings();
+
 	private RedisDataStore store;
 	private RedisClient redis;
 	private String session;
 
 	@Override
 	protected IPageStore createDataStore() throws Exception {
-		IRedisSettings settings = new RedisSettings();
 		return new RedisDataStore("test", settings);
 	}
 
 	@BeforeEach
 	void setUp() {
-		IRedisSettings settings = new RedisSettings();
 		// own application name: the inherited load() test registers "test" while this store exists
 		store = new RedisDataStore("test-missing-pages", settings);
-		redis = RedisClient.builder()
-				.hostAndPort(settings.getHostname(), settings.getPort())
-				.build();
+		redis = client(0);
 		session = UUID.randomUUID().toString();
 	}
 
@@ -130,6 +132,46 @@ public class RedisDataStoreTest extends BaseDataStoreTest {
 
 		assertEquals(1, pages.size());
 		assertEquals(1, pages.get(0).getPageId());
+	}
+
+	@Test
+	void usesProvidedClient() {
+		RedisDataStore providedClientStore = new RedisDataStore("test-provided-client", client(1), settings);
+		try (RedisClient database1 = client(1)) {
+			providedClientStore.addPersistedPage(session, new SerializedPage(1, "type", DATA));
+
+			assertTrue(database1.exists(dataKey(1)));
+			assertFalse(redis.exists(dataKey(1)));
+			SerializedPage page = (SerializedPage) providedClientStore.getPersistedPage(session, 1);
+			assertArrayEquals(DATA, page.getData());
+		} finally {
+			providedClientStore.removeAllPersistedPages(session);
+			providedClientStore.destroy();
+		}
+	}
+
+	@Test
+	void destroyClosesProvidedClient() {
+		RedisClient providedClient = client(0);
+		RedisDataStore providedClientStore = new RedisDataStore("test-close-client", providedClient, settings);
+
+		providedClientStore.destroy();
+
+		assertThrows(RuntimeException.class, providedClient::ping);
+	}
+
+	@Test
+	void storeCanBeRecreatedAfterDestroy() {
+		new RedisDataStore("test-recreate", settings).destroy();
+
+		new RedisDataStore("test-recreate", settings).destroy();
+	}
+
+	private RedisClient client(int database) {
+		return RedisClient.builder()
+				.hostAndPort(settings.getHostname(), settings.getPort())
+				.clientConfig(DefaultJedisClientConfig.builder().database(database).build())
+				.build();
 	}
 
 	private String dataKey(int pageId) {
