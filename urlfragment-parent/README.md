@@ -38,7 +38,7 @@ public class MyHomePage extends AsyncUrlFragmentAwarePage {
     emptyContentPanel.setOutputMarkupId(true);
     add(emptyContentPanel);
   }
- 
+
   @Override
   protected void onParameterArrival(IRequestParameters requestParameters, AjaxRequestTarget target) {
     ContentPanel content = new ContentPanel("content", requestParameters); // content based on URL fragment parameters
@@ -54,20 +54,20 @@ This example shows you that it is necessary to have initial content for componen
 ### **AsyncUrlFragmentAwarePanel**
 ```java
 public class AsyncContentPanel extends AsyncUrlFragmentAwarePanel {
-      
+
   private final IModel<String> sortingModel;
   private final Label sortingLabel;
-    
+
   public AsyncContentPanel(String id) {
     super(id);
-    
+
     sortingModel = Model.of(""); // initial state
-    
+
     sortingLabel = new Label("sorting", sortingModel);
     sortingLabel.setOutputMarkupId(true);
     add(sortingLabel); // render label with initial content
   }
-    
+
   @Override
   protected void onParameterArrival(IRequestParameters requestParameters, AjaxRequestTarget target) {
     String sorting = requestParameters.getParameterValue("sorting").toString();
@@ -94,7 +94,7 @@ add(new BookmarkableAjaxLink<Void>("link") {
   @Override
   public void onBookmarkableClick(AjaxRequestTarget target) {
     // handle click event
-    
+
     urlFragment().set("new window.location.hash");
     urlFragment().set("key", "value");
     urlFragment().putParameter("key", "value1");
@@ -109,18 +109,18 @@ add(new BookmarkableAjaxButton<Void>("submit") {
   @Override
   public void onBookmarkableSubmit(AjaxRequestTarget target) {
     // handle submit event
-    
+
     urlFragment().set("new window.location.hash");
     urlFragment().set("key", "value");
     urlFragment().putParameter("key", "value1");
     urlFragment().putParameter("key", "value2", "|");
     urlFragment().removeParameter("key");
   }
-      
+
   @Override
   public void onBookmarkableError(AjaxRequestTarget target) {
     // handle error event
-    
+
     urlFragment().set("new window.location.hash");
     urlFragment().set("key", "value");
     urlFragment().putParameter("key", "value1");
@@ -172,11 +172,3 @@ Since editing the URL fragment does not lead to a page reload, back button event
 # License
 Copyright (c) 2013 Martin Knopf
 Licensed under the MIT license.
-
-## Hashchange (cross-browser hash change event)
-jQuery hashchange event - v1.3 - 7/21/2010
-http://benalman.com/projects/jquery-hashchange-plugin/
-
-Copyright (c) 2010 "Cowboy" Ben Alman
-Dual licensed under the MIT and GPL licenses.
-http://benalman.com/about/license/

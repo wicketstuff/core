@@ -1,115 +1,110 @@
-function newUrlUtil(options) {
+/* Licensed under the Apache License, Version 2.0 (the "License") http://www.apache.org/licenses/LICENSE-2.0 */
+(() => {
+	'use strict';
 
-	var defaults = {
-			fragmentIdentifierSuffix: '!',
-			keyValueDelimiter: '='
-		},
-		options = $.extend(defaults, options),
-		hashIdentifier = '#' + options.fragmentIdentifierSuffix,
-		queryPrefix = '?',
-		parameterPattern = new RegExp('([^&' + options.keyValueDelimiter + ']+)' + options.keyValueDelimiter + '?([^&]*)(?:&+|$)', 'g'),
-		wicketAjaxCall = undefined;
+	const defaults = {
+		fragmentIdentifierSuffix: '!',
+		keyValueDelimiter: '='
+	};
 
-	function getQueryParameters() {
-		return getParameters(window.location.search, queryPrefix);
-	}
+	class UrlUtil {
+		static sentParametersOnInitialPageLoad = false; // used to avoid executing the Wicket AJAX call infinitely
+		static editedFragment = false;
+		static queryPrefix = '?';
+		static wicketAjaxCall = undefined;
 
-	function getFragmentParameters() {
-		return getParameters(window.location.hash, hashIdentifier);
-	}
+		static init(options) {
+			UrlUtil.options = Object.assign({}, defaults, options);
+			UrlUtil.hashIdentifier = `#${UrlUtil.options.fragmentIdentifierSuffix}`;
+			UrlUtil.parameterPattern = new RegExp(`([^&${UrlUtil.options.keyValueDelimiter}]+)${UrlUtil.options.keyValueDelimiter}?([^&]*)(?:&+|$)`, 'g');
+			UrlUtil.wicketAjaxCall = undefined;
+		}
 
-	function getParameters(urlPart, prefix) {
-		var urlPartWithoutPrefix = (urlPart || prefix).substr(prefix.length), parameterMap = {};
-		urlPartWithoutPrefix.replace(parameterPattern, function(match, key, value) {
-			parameterMap[key] = value;
-		});
-		return parameterMap;
-	}
-
-	return {
-		setFragment : function(name, value) {
-			this.editedFragment = true;
-			if(value) {
-				window.location.hash = hashIdentifier.concat(name).concat(options.keyValueDelimiter).concat(value);
+		static setFragment(name, value) {
+			UrlUtil.editedFragment = true;
+			if (value) {
+				window.location.hash = `${UrlUtil.hashIdentifier}${name}${UrlUtil.options.keyValueDelimiter}${value}`;
 			} else {
-				window.location.hash = hashIdentifier.concat(name);
+				window.location.hash = `${UrlUtil.hashIdentifier}${name}`;
 			}
-		},
+		}
 
-		putFragmentParameter : function(name, value, keyValuePairDelimiter) {
-			var fragmentParameters = getFragmentParameters(),
-			hash = hashIdentifier;
-			
-			if(keyValuePairDelimiter) {
-			  if(fragmentParameters[name]) {
+		static getQueryParameters() {
+			return UrlUtil.getParameters(window.location.search, UrlUtil.queryPrefix);
+		}
+
+		static getFragmentParameters() {
+			return UrlUtil.getParameters(window.location.hash, UrlUtil.hashIdentifier);
+		}
+
+		static getParameters(urlPart, prefix) {
+			let urlPartWithoutPrefix = (urlPart || prefix).substr(prefix.length);
+			const parameterMap = {};
+			urlPartWithoutPrefix.replace(UrlUtil.parameterPattern, function(match, key, value) {
+				parameterMap[key] = value;
+			});
+			return parameterMap;
+		}
+
+		static putFragmentParameter(name, value, keyValuePairDelimiter) {
+			const fragmentParameters = UrlUtil.getFragmentParameters();
+			let hash = UrlUtil.hashIdentifier;
+
+			if (keyValuePairDelimiter && fragmentParameters[name]) {
 				fragmentParameters[name] = fragmentParameters[name].concat(keyValuePairDelimiter).concat(value);
-			  } else {
-				fragmentParameters[name] = value;
-			  }
 			} else {
-			  fragmentParameters[name] = value;
+				fragmentParameters[name] = value;
 			}
-			
-			for (parameter in fragmentParameters) {
-				var hashBegin = hash === hashIdentifier ? '' : '&';
-				hash = hash.concat(hashBegin).concat(parameter).concat(options.keyValueDelimiter)
+
+			for (let parameter in fragmentParameters) {
+				const hashBegin = hash === UrlUtil.hashIdentifier ? '' : '&';
+				hash = hash.concat(hashBegin).concat(parameter).concat(UrlUtil.options.keyValueDelimiter)
 						.concat(fragmentParameters[parameter]);
 			}
-			
-			this.editedFragment = true;
+
+			UrlUtil.editedFragment = true;
 			window.location.hash = hash;
-		},
+		}
 
-		removeFragmentParameter : function(name) {
-			var fragmentParameters = getFragmentParameters(),
-				hash = hashIdentifier;
+		static removeFragmentParameter(name) {
+			const fragmentParameters = UrlUtil.getFragmentParameters();
+			let hash = UrlUtil.hashIdentifier;
 
-			for (parameter in fragmentParameters) {
-				var hashBegin = hash === hashIdentifier ? '' : '&';
+			for (let parameter in fragmentParameters) {
+				const hashBegin = hash === UrlUtil.hashIdentifier ? '' : '&';
 				if (parameter != name) {
-					hash = hash.concat(hashBegin).concat(parameter).concat(options.keyValueDelimiter)
+					hash = hash.concat(hashBegin).concat(parameter).concat(UrlUtil.options.keyValueDelimiter)
 							.concat(fragmentParameters[parameter]);
 				}
 			}
 
-			this.editedFragment = true;
-			window.location.hash = hash === hashIdentifier ? '' : hash;
-		},
+			UrlUtil.editedFragment = true;
+			window.location.hash = hash === UrlUtil.hashIdentifier ? '' : hash;
+		}
 
-		joinQueryAndFragment : function() {
-			var queryParameters = getFragmentParameters(),
-				fragmentParameters = getQueryParameters();
+		static joinQueryAndFragment() {
+			return Object.assign({}, UrlUtil.getFragmentParameters(), UrlUtil.getQueryParameters());
+		}
 
-			for (parameter in fragmentParameters) {
-				queryParameters[parameter] = fragmentParameters[parameter];
+		static sendUrlParameters() {
+			if (!UrlUtil.sentParametersOnInitialPageLoad) {
+				UrlUtil.wicketAjaxCall();
+				UrlUtil.sentParametersOnInitialPageLoad = true;
 			}
-			return queryParameters;
-		},
+		}
 
-		sendUrlParameters : function() {
-			if (!this.sentParametersOnInitialPageLoad) {
-				wicketAjaxCall();
-				this.sentParametersOnInitialPageLoad = true;
-			}
-		},
-
-		back : function() {
+		static back() {
 			if (UrlUtil.editedFragment) { // hashchange through set/add/removeFragmentParameter
 				UrlUtil.editedFragment = false;
 			} else { // hashchange through back button
-				wicketAjaxCall();
+				UrlUtil.wicketAjaxCall();
 			}
-		},
+		}
 
-		setWicketAjaxCall : function(ajaxCallFunction) {
-			wicketAjaxCall = ajaxCallFunction;
-		},
+		static setWicketAjaxCall(ajaxCallFunction) {
+			UrlUtil.wicketAjaxCall = ajaxCallFunction;
+		}
+	}
 
-		sentParametersOnInitialPageLoad : false, // used to avoid executing the Wicket AJAX call infinitely
-		editedFragment : false
-	};
-};
-
-if (typeof exports != 'undefined') {
-	exports.UrlUtil = newUrlUtil;
-}
+	window.UrlUtil = UrlUtil;
+})();

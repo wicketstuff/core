@@ -3,7 +3,7 @@ module org.wicketstuff.urlfragment {
 
 	requires com.github.openjson;
 
-	requires org.apache.wicket.core;
-	requires org.apache.wicket.request;
+	requires transitive org.apache.wicket.core;
+	requires transitive org.apache.wicket.request;
 	requires org.apache.wicket.util;
 }
