@@ -42,8 +42,8 @@ import com.github.openjson.JSONObject;
 public abstract class UrlParametersReceivingBehavior extends AbstractDefaultAjaxBehavior
 {
 	private static final long serialVersionUID = 1L;
-	protected static final JavaScriptHeaderItem JS_REF
-			= JavaScriptHeaderItem.forReference(new PackageResourceReference(UrlParametersReceivingBehavior.class, "urlfragment.js"));
+	protected static final JavaScriptHeaderItem JS_REF= JavaScriptHeaderItem.forReference(
+			new PackageResourceReference(UrlParametersReceivingBehavior.class, "urlfragment.js"));
 
 	private final Component[] components;
 	private final Map<String, String> options;
@@ -83,16 +83,15 @@ public abstract class UrlParametersReceivingBehavior extends AbstractDefaultAjax
 	{
 		super.renderHead(component, response);
 
-		StringBuilder sb = new StringBuilder().append("try{")
-			.append("if (window.UrlUtil === undefined) {window.UrlUtil = newUrlUtil(")
-			.append(optionsJsonString())
-			.append(");")
-			.append("UrlUtil.setWicketAjaxCall(function(){" + getCallbackFunctionBody() + "});")
-			.append("$(window).bind('hashchange',window.UrlUtil.back);")
-			.append("window.UrlUtil.sendUrlParameters();}")
-			.append("}catch(e){}");
-		response.render(new OnDomReadyHeaderItem(sb.toString()));
 		response.render(JS_REF);
+		response.render(new OnDomReadyHeaderItem("""
+			if (window.UrlUtil.options === undefined) {
+				window.UrlUtil.init(%s);
+			}
+			window.UrlUtil.setWicketAjaxCall(function(){%s});
+			window.addEventListener('hashchange', window.UrlUtil.back);
+			window.UrlUtil.sendUrlParameters();
+		""".formatted(optionsJsonString(), getCallbackFunctionBody())));
 	}
 
 	private String optionsJsonString()

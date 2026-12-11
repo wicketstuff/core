@@ -15,6 +15,7 @@
 package org.wicketstuff.urlfragment;
 
 import org.apache.wicket.core.request.handler.IPartialPageRequestHandler;
+import org.apache.wicket.core.util.string.JavaScriptUtils;
 
 /**
  * Encapsulates the JavaScripts used to edit the URL fragment in the browser.
@@ -39,9 +40,8 @@ public class UrlFragment
 	 */
 	public UrlFragment set(Object urlFragment)
 	{
-		addJsToTarget(String.format(
-			"try{if(window.UrlUtil){window.UrlUtil.setFragment('%s');}}catch(e){}",
-			urlFragment.toString()));
+		addJsToTarget("window.UrlUtil.setFragment('%s');"
+			.formatted(JavaScriptUtils.escapeQuotes(String.valueOf(urlFragment))));
 		return this;
 	}
 
@@ -54,9 +54,9 @@ public class UrlFragment
 	 */
 	public UrlFragment set(String parameterName, Object parameterValue)
 	{
-		addJsToTarget(String.format(
-			"try{if(window.UrlUtil){window.UrlUtil.setFragment('%s','%s');}}catch(e){}",
-			parameterName, parameterValue.toString()));
+		addJsToTarget("window.UrlUtil.setFragment('%s','%s');"
+			.formatted(JavaScriptUtils.escapeQuotes(parameterName)
+					, JavaScriptUtils.escapeQuotes(String.valueOf(parameterValue))));
 		return this;
 	}
 
@@ -69,9 +69,9 @@ public class UrlFragment
 	 */
 	public UrlFragment putParameter(String parameterName, Object parameterValue)
 	{
-		addJsToTarget(String.format(
-			"try{if(window.UrlUtil){window.UrlUtil.putFragmentParameter('%s','%s');}}catch(e){}",
-			parameterName, parameterValue.toString()));
+		addJsToTarget("window.UrlUtil.putFragmentParameter('%s','%s');"
+			.formatted(JavaScriptUtils.escapeQuotes(parameterName)
+					, JavaScriptUtils.escapeQuotes(String.valueOf(parameterValue))));
 		return this;
 	}
 
@@ -84,12 +84,12 @@ public class UrlFragment
 	 * @param valueDelimiter parameter value delimiter to set multiple values
 	 * @return this for chaining
 	 */
-	public UrlFragment putParameter(String parameterName, Object parameterValue,
-		String valueDelimiter)
+	public UrlFragment putParameter(String parameterName, Object parameterValue, String valueDelimiter)
 	{
-		addJsToTarget(String.format(
-			"try{if(window.UrlUtil){window.UrlUtil.putFragmentParameter('%s','%s','%s');}}catch(e){}",
-			parameterName, parameterValue.toString(), valueDelimiter));
+		addJsToTarget("window.UrlUtil.putFragmentParameter('%s','%s','%s');"
+			.formatted(JavaScriptUtils.escapeQuotes(parameterName)
+					, JavaScriptUtils.escapeQuotes(String.valueOf(parameterValue))
+					, JavaScriptUtils.escapeQuotes(valueDelimiter)));
 		return this;
 	}
 
@@ -102,9 +102,8 @@ public class UrlFragment
 	 */
 	public UrlFragment removeParameter(String parameterName)
 	{
-		addJsToTarget(String.format(
-			"try{if(window.UrlUtil){window.UrlUtil.removeFragmentParameter('%s');}}catch(e){}",
-			parameterName));
+		addJsToTarget("window.UrlUtil.removeFragmentParameter('%s');"
+			.formatted(JavaScriptUtils.escapeQuotes(parameterName)));
 		return this;
 	}
 

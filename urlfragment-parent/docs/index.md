@@ -191,14 +191,6 @@ Since editing the URL fragment does not lead to a page reload, back button event
 Copyright (c) 2013 Martin Knopf
 Licensed under the MIT license.
 
-### Hashchange (cross-browser hash change event)
-jQuery hashchange event - v1.3 - 7/21/2010
-http://benalman.com/projects/jquery-hashchange-plugin/
-
-Copyright (c) 2010 "Cowboy" Ben Alman
-Dual licensed under the MIT and GPL licenses.
-http://benalman.com/about/license/
-
 The [`urlfragment-example`](https://github.com/wicketstuff/core/tree/master/urlfragment-parent/urlfragment-example) module contains a runnable example application.
 
 Source: [`urlfragment-parent`](https://github.com/wicketstuff/core/tree/master/urlfragment-parent)
