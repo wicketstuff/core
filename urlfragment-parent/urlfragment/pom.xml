@@ -25,7 +25,7 @@
 	</parent>
 	<modelVersion>4.0.0</modelVersion>
 	<artifactId>wicketstuff-urlfragment</artifactId>
-    <name>wicketstuff-urlfragment</name>
+	<name>wicketstuff-urlfragment</name>
 
 	<licenses>
 		<license>
@@ -55,39 +55,57 @@
 			<artifactId>jakarta.servlet-api</artifactId>
 		</dependency>
 	</dependencies>
-	<build>
-		<resources>
-			<resource>
-				<filtering>false</filtering>
-				<directory>src/main/resources</directory>
-			</resource>
-			<resource>
-				<filtering>false</filtering>
-				<directory>src/main/java</directory>
-				<includes>
-					<include>**</include>
-				</includes>
-				<excludes>
-					<exclude>**/*.java</exclude>
-				</excludes>
-			</resource>
-		</resources>
-		<testResources>
-			<testResource>
-				<filtering>false</filtering>
-				<directory>src/test/resources</directory>
-			</testResource>
-			<testResource>
-				<filtering>false</filtering>
-				<directory>src/test/java</directory>
-				<includes>
-					<include>**</include>
-				</includes>
-				<excludes>
-					<exclude>**/*.java</exclude>
-				</excludes>
-			</testResource>
-		</testResources>
-	</build>
-
+	<profiles>
+		<profile>
+			<id>js-test</id>
+			<activation>
+				<activeByDefault>false</activeByDefault>
+			</activation>
+			<build>
+				<testResources>
+					<testResource>
+						<filtering>false</filtering>
+						<directory>src/test/js</directory>
+					</testResource>
+				</testResources>
+				<plugins>
+					<plugin>
+						<groupId>com.github.eirslett</groupId>
+						<artifactId>frontend-maven-plugin</artifactId>
+						<executions>
+							<execution>
+								<id>install node and npm</id>
+								<goals>
+									<goal>install-node-and-npm</goal>
+								</goals>
+								<phase>generate-test-resources</phase>
+							</execution>
+							<execution>
+								<id>npm install</id>
+								<goals>
+									<goal>npm</goal>
+								</goals>
+								<phase>process-test-resources</phase>
+								<configuration>
+									<arguments>install</arguments>
+									<workingDirectory>${project.build.testOutputDirectory}</workingDirectory>
+								</configuration>
+							</execution>
+							<execution>
+								<id>grunt build</id>
+								<goals>
+									<goal>grunt</goal>
+								</goals>
+								<phase>test</phase>
+								<configuration>
+									<!--<arguments> - -verbose </arguments>-->
+									<workingDirectory>${project.build.testOutputDirectory}</workingDirectory>
+								</configuration>
+							</execution>
+						</executions>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>
