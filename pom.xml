@@ -374,6 +374,8 @@
 		<fullcalendar.version>7.1.5</fullcalendar.version>
 		<select2.version>4.2.0</select2.version>
 		<owasp-sanitizer.version>20261011.1</owasp-sanitizer.version>
+		<node.version>v24.15.0</node.version>
+		<npm.version>11.12.1</npm.version>
 		<!-- plugins -->
 		<maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
@@ -398,6 +400,7 @@
 		<maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
 		<maven-enforcer-plugin.version>3.7.0</maven-enforcer-plugin.version>
 		<bom-builder3.version>1.3.4</bom-builder3.version>
+		<frontend-maven-plugin.version>2.0.2</frontend-maven-plugin.version>
 	</properties>
 
 	<modules>
@@ -1485,6 +1488,16 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-enforcer-plugin</artifactId>
 					<version>${maven-enforcer-plugin.version}</version>
+				</plugin>
+				<plugin>
+					<groupId>com.github.eirslett</groupId>
+					<artifactId>frontend-maven-plugin</artifactId>
+					<version>${frontend-maven-plugin.version}</version>
+					<configuration>
+						<nodeVersion>${node.version}</nodeVersion>
+						<npmVersion>${npm.version}</npmVersion>
+						<installDirectory>${project.build.directory}</installDirectory>
+					</configuration>
 				</plugin>
 			</plugins>
 		</pluginManagement>
