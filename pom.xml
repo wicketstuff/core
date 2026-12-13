@@ -378,7 +378,7 @@
 		<node.version>v24.15.0</node.version>
 		<npm.version>11.12.1</npm.version>
 		<!-- plugins -->
-		<maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
+		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
 		<maven-source-plugin.version>3.4.0</maven-source-plugin.version>
 		<maven-bundle-plugin.version>6.2.0</maven-bundle-plugin.version>
