@@ -19,6 +19,7 @@
 package org.wicketstuff.select2;
 
 import org.apache.wicket.Component;
+import org.apache.wicket.Session;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
 
@@ -31,7 +32,7 @@ import de.agilecoders.wicket.webjars.request.resource.WebjarsCssResourceReferenc
  * The Bootstrap stylesheet itself is only rendered when requested, from the
  * {@code org.webjars.npm:bootstrap} webjar, which the application has to provide.
  *
- * @see Select2BootstrapTheme for Bootstrap 4
+ * @see Select2BootstrapTheme for Bootstrap 5
  */
 public class Select2Bootstrap5Theme implements ISelect2Theme
 {
@@ -64,8 +65,9 @@ public class Select2Bootstrap5Theme implements ISelect2Theme
 			response.render(CssHeaderItem.forReference(
 				new WebjarsCssResourceReference("/bootstrap/current/dist/css/bootstrap.css")));
 		}
+		final String rtl = Session.isRtlLanguage(Session.get().getLocale()) ? ".rtl" : "";
 		response.render(CssHeaderItem.forReference(new WebjarsCssResourceReference(
-			"/select2-bootstrap-5-theme/current/dist/select2-bootstrap-5-theme.min.css")));
+			"/select2-bootstrap-5-theme/current/dist/select2-bootstrap-5-theme" + rtl + ".css")));
 	}
 
 	@Override

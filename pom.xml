@@ -308,7 +308,7 @@
 	<!-- mocleiri: for distribution in to central repository sections in the main pom are not allowed -->
 
 	<properties>
-		<wicket.version>11.1.0-SNAPSHOT</wicket.version>
+		<wicket.version>11.1.0</wicket.version>
 
 		<maven.compiler.release>21</maven.compiler.release>
 
