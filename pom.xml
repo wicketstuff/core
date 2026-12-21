@@ -322,22 +322,22 @@
 		<hibernate.version>7.4.18.Final</hibernate.version>
 		<hibernate-validator.version>9.2.0.Final</hibernate-validator.version>
 		<javassist.version>3.33.0-GA</javassist.version>
-		<jetty.version>12.1.14</jetty.version>
+		<jetty.version>12.1.16</jetty.version>
 		<sf-jung.version>2.1.1</sf-jung.version>
 		<shiro.version>3.0.2</shiro.version>
 		<slf4j.version>2.0.20</slf4j.version>
-		<logback.version>1.6.6</logback.version>
+		<logback.version>1.6.10</logback.version>
 		<log4j.version>2.26.1</log4j.version>
 		<spring.version>7.1.1</spring.version>
 		<cglib.version>3.3.0</cglib.version>
 		<objenesis.version>3.6</objenesis.version>
 		<scala.version>2.13.18</scala.version>
-		<jackson.version>3.3.0</jackson.version>
-		<jackson2.version>2.23.0</jackson2.version>
-		<poi.version>6.0.0</poi.version>
+		<jackson.version>3.3.1</jackson.version>
+		<jackson2.version>2.23.1</jackson2.version>
+		<poi.version>6.0.1</poi.version>
 		<guava.version>33.8.0-jre</guava.version>
-		<wicket-webjars.version>4.0.16</wicket-webjars.version>
-		<jquery-selectors.version>4.0.16</jquery-selectors.version>
+		<wicket-webjars.version>4.0.17</wicket-webjars.version>
+		<jquery-selectors.version>4.0.17</jquery-selectors.version>
 		<xstream.version>1.4.21</xstream.version>
 		<hamcrest.version>3.0</hamcrest.version>
 		<jakarta.servlet-api.version>6.0.0</jakarta.servlet-api.version> <!-- MUST be aligned with Wicket -->
@@ -347,7 +347,7 @@
 		<commons-io.version>2.22.0</commons-io.version>
 		<commons-beanutils.version>1.11.0</commons-beanutils.version>
 		<commons-digester3.version>3.2</commons-digester3.version>
-		<commons-lang3.version>3.21.0</commons-lang3.version>
+		<commons-lang3.version>3.22.0</commons-lang3.version>
 		<commons-logging.version>1.4.0</commons-logging.version>
 		<commons-dbcp2.version>2.14.0</commons-dbcp2.version>
 		<commons-compress.version>1.28.0</commons-compress.version>
@@ -356,7 +356,7 @@
 		<closure-compiler.version>v20240317</closure-compiler.version>
 		<ibatis2-sqlmap.version>2.1.7.597</ibatis2-sqlmap.version>
 		<gson.version>2.15.0</gson.version>
-		<wicket-bootstrap-core.version>7.0.16</wicket-bootstrap-core.version>
+		<wicket-bootstrap-core.version>7.0.17</wicket-bootstrap-core.version>
 		<jasperreports.version>7.1.1</jasperreports.version>
 		<ehcache.version>3.12.0</ehcache.version>
 		<jakartaee-api.version>10.0.0</jakartaee-api.version>
@@ -366,14 +366,14 @@
 		<hsqldb.version>2.7.4</hsqldb.version>
 		<hazelcast.version>5.7.0</hazelcast.version>
 		<jython-standalone.version>2.7.5</jython-standalone.version>
-		<protobuf.version>4.37.0</protobuf.version>
+		<protobuf.version>4.37.1</protobuf.version>
 		<bootstrap.version>5.3.9</bootstrap.version>
 		<fst.version>3.0.4-jdk17</fst.version>
 		<jquery-ui.version>1.14.2</jquery-ui.version>
 		<moment-js.version>2.31.0</moment-js.version>
 		<fullcalendar.version>7.1.5</fullcalendar.version>
 		<select2.version>4.2.0</select2.version>
-		<owasp-sanitizer.version>20261011.1</owasp-sanitizer.version>
+		<owasp-sanitizer.version>20261110.1</owasp-sanitizer.version>
 		<!-- plugins -->
 		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
 		<maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
@@ -385,7 +385,7 @@
 		<maven-help-plugin.version>3.6.0</maven-help-plugin.version>
 		<maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
 		<maven-resources-plugin.version>3.5.0</maven-resources-plugin.version>
-		<animal-sniffer-maven-plugin.version>1.29.2</animal-sniffer-maven-plugin.version>
+		<animal-sniffer-maven-plugin.version>1.30.0</animal-sniffer-maven-plugin.version>
 		<maven-pax-plugin.version>1.6.0</maven-pax-plugin.version>
 		<scala-maven-plugin.version>4.10.2</scala-maven-plugin.version>
 		<maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
