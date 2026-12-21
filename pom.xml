@@ -328,7 +328,7 @@
 		<slf4j.version>2.0.20</slf4j.version>
 		<logback.version>1.6.6</logback.version>
 		<log4j.version>2.26.1</log4j.version>
-		<spring.version>7.1.0</spring.version>
+		<spring.version>7.1.1</spring.version>
 		<cglib.version>3.3.0</cglib.version>
 		<objenesis.version>3.6</objenesis.version>
 		<scala.version>2.13.18</scala.version>
@@ -365,14 +365,14 @@
 		<asm-util.version>9.11.1</asm-util.version>
 		<hsqldb.version>2.7.4</hsqldb.version>
 		<hazelcast.version>5.7.0</hazelcast.version>
-		<jython-standalone.version>2.7.4</jython-standalone.version>
+		<jython-standalone.version>2.7.5</jython-standalone.version>
 		<protobuf.version>4.37.0</protobuf.version>
 		<bootstrap.version>5.3.9</bootstrap.version>
 		<fst.version>3.0.4-jdk17</fst.version>
 		<jquery-ui.version>1.14.2</jquery-ui.version>
 		<moment-js.version>2.31.0</moment-js.version>
 		<fullcalendar.version>7.1.5</fullcalendar.version>
-		<select2.version>4.1.0</select2.version>
+		<select2.version>4.2.0</select2.version>
 		<owasp-sanitizer.version>20261011.1</owasp-sanitizer.version>
 		<!-- plugins -->
 		<maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
