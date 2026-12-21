@@ -12,7 +12,7 @@ Sometimes there is a divergence in the API between the current wicket snapshot a
 
 Preliminaries:
 
-We are assuming that the `pom.xml` has a version of `11.1.0-SNAPSHOT` and we are going to be creating the `11.1.0` release.
+We are assuming that the `pom.xml` has a version of `11.2.0-SNAPSHOT` and we are going to be creating the `11.2.0` release.
 
 Make sure that your ~/.m2/settings.xml contains your credentials to deploy to https://central.sonatype.com:
 
@@ -35,25 +35,25 @@ Make sure that your ~/.m2/settings.xml contains your credentials to deploy to ht
 
 ### Second we create a local branch to stage the stable release into.
 
-`git checkout -b core-11.1.0 wicket-11.x`
+`git checkout -b core-11.2.0 wicket-11.x`
 
-### Third we edit the `pom.xml` and change **<wicket.version>** in the properties section to be **11.1.0**.
+### Third we edit the `pom.xml` and change **<wicket.version>** in the properties section to be **11.2.0**.
 
 ```xml
-<wicket.version>11.1.0</wicket.version>
+<wicket.version>11.2.0</wicket.version>
 ```
 
 ### Fourth we change the **scm** section url to point at the tag that will be created for this release.  e.g.
 
 ```xml
 <scm>
-<url>https://github.com/wicketstuff/core/tree/wicketstuff-core-11.1.0</url>
+<url>https://github.com/wicketstuff/core/tree/wicketstuff-core-11.2.0</url>
 ```
 
-### Fifth we change all of the pom versions to be **11.1.0**:
+### Fifth we change all of the pom versions to be **11.2.0**:
 
 ```text
-mvn versions:set -DgenerateBackupPoms=false -DnewVersion=11.1.0
+mvn versions:set -DgenerateBackupPoms=false -DnewVersion=11.2.0
 ```
 
 ### Sixth we check if there are any snapshot dependencies:
@@ -72,18 +72,18 @@ A) Build the core artifacts
 MAVEN_OPTS=-Xmx512m mvn -DperformRelease=true [-Dgpg.passphrase=yourGpgPassPhrase] clean deploy
 ```
 
-### Eight we commit any changes to the local **core-11.1.0** stable branch and tag the release:
+### Eight we commit any changes to the local **core-11.2.0** stable branch and tag the release:
 
 ```text
-git commit -a -m "wicketstuff-core-11.1.0 build was successful"
-git tag -s wicketstuff-core-11.1.0 -m "wicketstuff-core-11.1.0 release tag"
+git commit -a -m "wicketstuff-core-11.2.0 build was successful"
+git tag -s wicketstuff-core-11.2.0 -m "wicketstuff-core-11.2.0 release tag"
 ```
 Enter your GPG phass phrase to sign the tag using the same key used for the release
 
 ### Ninth we push the release tag into github
 
 ```text
-git push origin wicketstuff-core-11.1.0
+git push origin wicketstuff-core-11.2.0
 ```
 #### Creating the release message.
 
@@ -93,11 +93,11 @@ We let **git shortlog** do the heavy lifting of what changed between the **new-r
 git shortlog -n old-release-tag..new-release-tag
 ```
 
-For example the changes between 11.0.0 and 11.1.0 can be extracted as:
+For example the changes between 11.1.0 and 11.2.0 can be extracted as:
 
 ```text
 git fetch origin --tags
-git shortlog wicketstuff-core-11.0.0..wicketstuff-core-11.1.0
+git shortlog wicketstuff-core-11.1.0..wicketstuff-core-11.2.0
 
 Inaiat Henrique (2):
       [meiomask] mootools meiomask wicket 6.x
@@ -135,7 +135,7 @@ seb (5):
 #### Getting the list of new modules
 
 ```
-git log --name-status --diff-filter=A wicketstuff-core-11.0.0..wicketstuff-core-11.1.0
+git log --name-status --diff-filter=A wicketstuff-core-11.1.0..wicketstuff-core-11.2.0
 ```
 Then we look for new top level directories being created and add then to the release message if found.
 
