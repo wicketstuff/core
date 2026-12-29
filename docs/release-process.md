@@ -87,7 +87,15 @@ git push origin wicketstuff-core-11.2.0
 ```
 #### Creating the release message.
 
-We let **git shortlog** do the heavy lifting of what changed between the **new-release-tag** and the **old-release-tag**.
+Let GitHub generate the release notes as a draft, with the previous release of the same line as the starting point. For the first release of a line, use the last release of the line before it:
+
+```text
+gh release create new-release-tag --repo wicketstuff/core --verify-tag --draft --generate-notes --notes-start-tag old-release-tag
+```
+
+On the website, choose the old release tag under **Previous tag** before you click **Generate release notes**. Always set the previous tag: without it the notes can list the whole history of the project.
+
+The generated notes only contain pull requests that were merged into the release branch. Commits that were pushed or cherry-picked to the branch without a pull request of their own are missing. Compare the notes with the output of **git shortlog**, which lists every commit between the **old-release-tag** and the **new-release-tag**, and add the missing changes that matter to users by hand:
 
 ```text
 git shortlog -n old-release-tag..new-release-tag
@@ -138,6 +146,8 @@ seb (5):
 git log --name-status --diff-filter=A wicketstuff-core-11.1.0..wicketstuff-core-11.2.0
 ```
 Then we look for new top level directories being created and add then to the release message if found.
+
+Publish the draft when the notes are complete.
 
 ### After the release
 
